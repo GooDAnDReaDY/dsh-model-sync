@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-model-sync",
-  "version": "0.5.34",
+  "version": "0.5.36",
   "description": "Automatic model catalog synchronization for API-key DeepSeek Harness providers.",
   "keywords": [
     "deepseek-harness",
@@ -58,7 +58,8 @@
         "0.2.1-rc.2": "compatible",
         "0.2.1-rc.3": "compatible",
         "0.2.1-rc.4": "compatible",
-        "0.2.2-rc.5": "compatible"
+        "0.2.2-rc.5": "compatible",
+        "0.2.3-alpha.2": "compatible"
       },
       "dsh": "0.2.0-rc.2 || >=0.2.1-rc.2 <0.3.0-0"
     }
@@ -68,8 +69,9 @@
     "dts-check": "node scripts/check-declarations.mjs",
     "docs-check": "node scripts/check-docs-version.mjs",
     "build:check": "node scripts/build-client.mjs --check",
-    "check": "npm run build:check && npm run dts-check && npm run docs-check && node scripts/check-dead-exports.mjs && npm test",
-    "build": "node scripts/build-client.mjs"
+    "check": "npm run build:check && npm run dts-check && npm run docs-check && node scripts/check-dead-exports.mjs && npm run core:parity && npm test",
+    "build": "node scripts/build-client.mjs",
+    "core:parity": "node scripts/check-core-parity.mjs"
   },
   "license": "MIT",
   "engines": {

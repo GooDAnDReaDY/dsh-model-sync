@@ -1,3 +1,16 @@
+## [0.5.36] - 2026-12-04
+
+- UI: добавлена нативная ссылка `⭐ Star on GitHub` в нижнюю часть `ModelSyncSection` (`starCta`, `en`/`zh`). (Refs: #347)
+
+## [0.5.35]
+
+### Fixed
+- Матрица совместимости подтверждает прод-ядро: `dshReleases["0.2.3-alpha.2"] = compatible`, README обновлён на «verified on 0.2.3-alpha.2» (#342).
+
+### Added
+- `scripts/check-core-parity.mjs`: сверяет установленное ядро (`DSH_HOME`/`--core`) с `dshReleases`; без ядра пропускает проверку, с расхождением падает. Подключён в `npm run check` как `core:parity`.
+- `test/core-parity-342.test.js`: чтение версии из профиля, отказ для неизвестного ядра, отказ при статусе, отличном от `compatible`.
+
 ## [0.5.34] - 2026-11-27
 
 ### Fixed
