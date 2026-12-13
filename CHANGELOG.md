@@ -1,3 +1,8 @@
+## [0.5.37] - 2026-12-14
+
+- Compat: `engines.dsh` и `dsh.compatibility.dsh` теперь принимают 0.3-line (`0.2.0-rc.2 || >=0.2.1-rc.2 <0.4.0-0`), а `0.3.0-rc.1` отмечен совместимым. Раньше `engines.dsh` заканчивался на `<0.3.0-0`, поэтому DSH Desktop 0.3.0-rc.1 навсегда отключал плагин (GitHub #3).
+- Verified on rc1: используемые API `settings.configure/describe`, `credentials.resolve/describe`, `webServer.register` и `llm.stream/listProviders` присутствуют и не изменились.
+
 ## [0.5.36] - 2026-12-04
 
 - UI: добавлена нативная ссылка `⭐ Star on GitHub` в нижнюю часть `ModelSyncSection` (`starCta`, `en`/`zh`). (Refs: #347)
