@@ -1,3 +1,8 @@
+## [0.5.38] - 2026-12-14
+
+- Fix (#349): предыдущий range `<0.4.0-0` не пропускал `0.3.0-rc.1` установочным гейтом semver без includePrerelease (правило prerelease для другого tuple), поэтому установка на rc1 оставалась заблокирована. Добавлен явный arm `>=0.3.0-alpha.1 <0.4.0-0` в `engines.dsh`, `dsh.compatibility.dsh` и все DSH peer-диапазоны.
+- Test: `test/engines-gate.test.js` воспроизводит установочный гейт на default semver и требует, чтобы `0.3.0-rc.1` удовлетворял engine и каждому DSH peer без includePrerelease.
+
 ## [0.5.37] - 2026-12-14
 
 - Compat: `engines.dsh` и `dsh.compatibility.dsh` теперь принимают 0.3-line (`0.2.0-rc.2 || >=0.2.1-rc.2 <0.4.0-0`), а `0.3.0-rc.1` отмечен совместимым. Раньше `engines.dsh` заканчивался на `<0.3.0-0`, поэтому DSH Desktop 0.3.0-rc.1 навсегда отключал плагин (GitHub #3).

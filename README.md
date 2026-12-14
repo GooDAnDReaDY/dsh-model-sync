@@ -127,7 +127,7 @@ graph LR
 
 ## Requirements
 
-- DeepSeek Harness `0.2.0-rc.2 || >=0.2.1-rc.2 <0.4.0-0` (verified on `0.3.0-rc.1`)
+- DeepSeek Harness `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0` (verified on `0.3.0-rc.1`)
 - Node.js 20 or newer
 
 ## 📦 Quick Installation
