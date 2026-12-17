@@ -151,10 +151,16 @@ export interface RuntimeStateStore {
 }
 
 export interface ProviderService {
-  listApiKeyProviders(): Record<string, unknown>[];
-  getLimits(provider: string, modelId: string, modelMeta?: Record<string, unknown>): Record<string, unknown>;
-  clampCompletionTokens(provider: string, modelId: string, requestedMaxTokens: number, modelMeta?: Record<string, unknown>): Record<string, unknown>;
-  adaptReasoningPayload(provider: string, modelId: string, options?: Record<string, unknown>, modelMeta?: Record<string, unknown>): Record<string, unknown>;
+  listProviders(): Record<string, unknown>[];
+  getProvider(provider: string): Record<string, unknown> | null;
+  getLimits(provider: string, modelId: string): Record<string, unknown> | null;
+  clampCompletionTokens(provider: string, modelId: string, requestedMaxTokens?: number): Record<string, unknown>;
+  getReasoningConfig(provider: string, modelId: string): Record<string, unknown> | null;
+  adaptReasoningPayload(provider: string, modelId: string, options?: Record<string, unknown>): Record<string, unknown>;
+  getPricing(provider: string, modelId: string): Record<string, unknown> | null;
+  getTags(provider: string, modelId: string): string[];
+  isCurated(provider: string, modelId: string): boolean;
+  getVerifiedCapabilities(provider: string, modelId: string): unknown;
 }
 
 export interface ModelSynchronizer {
@@ -168,8 +174,8 @@ export interface ModelSynchronizer {
   readonly stateStore: RuntimeStateStore;
   listProviders(): Record<string, unknown>[];
   getProvider(provider: string): Record<string, unknown> | null;
-  discover(options?: { provider?: string }): Promise<Record<string, unknown>>;
-  run(options?: { provider?: string; dryRun?: boolean; force?: boolean; removeStale?: boolean }): Promise<Record<string, unknown>>;
+  discover(row: { provider: string; [key: string]: unknown }, options?: { signal?: AbortSignal; reliability?: Record<string, unknown> }): Promise<Record<string, unknown>>;
+  run(options?: { provider?: string; dryRun?: boolean; removeMissing?: boolean; reportSource?: 'manual' | 'schedule'; signal?: AbortSignal }): Promise<Record<string, unknown>>;
   status(): Record<string, unknown>;
   [key: string]: unknown;
 }

@@ -1,3 +1,21 @@
+## [0.5.39] - 2026-12-17
+
+### Fixed
+- **HTTP contracts**: Ollama routes pass `{ model }`; `/probe/provider` passes one options object; route-level regression tests added. (#353, #354)
+- **Command Code rollback**: rollback writes `visibleModels` to `llm-commandcode` and never touches `llm-pi-ai`. (#355)
+- **Client API**: methods aligned with the real HTTP route table, including policy field flattening and import body; contract test added. (#356)
+- **Client source**: missing helper imports restored; build parity remains enforced. (#357)
+- **Status security**: `/status` now requires normal read authorization and no longer exposes provider refs/baseURL from LAN. (#358)
+- **Ollama Hub**: loads `/ollama/ps` and `/ollama/tags` on open, renders installed models, and fixes pull/unload/delete/info argument shapes. (#359)
+- **Capabilities**: explicit `capability=false` suppresses synthesized reasoning config and tags. (#234)
+- **TTFT**: batch fallback no longer synthesizes TTFT and marks provider-health latency. (#322)
+
+### Changed
+- **Declarations**: `ProviderService`, `ModelSynchronizer`, and client exports match runtime. (#361)
+- **Module layout**: credential diagnostics moved to `lib/synchronizer-diagnostics.js`; `lib/synchronizer.js` is 592 lines. (#177)
+- **Compat**: `dshReleases` includes verified DSH `0.3.0-rc.2`; README and DESIGN updated. (#362)
+- **Docs**: README claims (balance, SiliconFlow, Ollama endpoints, pricing route), DESIGN compatibility/versions, and release notes updated. (#307, #360, #362, #363, #164)
+
 ## [0.5.38] - 2026-12-14
 
 - Fix (#349): предыдущий range `<0.4.0-0` не пропускал `0.3.0-rc.1` установочным гейтом semver без includePrerelease (правило prerelease для другого tuple), поэтому установка на rc1 оставалась заблокирована. Добавлен явный arm `>=0.3.0-alpha.1 <0.4.0-0` в `engines.dsh`, `dsh.compatibility.dsh` и все DSH peer-диапазоны.
@@ -18,13 +36,15 @@
 - Матрица совместимости подтверждает прод-ядро: `dshReleases["0.2.3-alpha.2"] = compatible`, README обновлён на «verified on 0.2.3-alpha.2» (#342).
 
 ### Added
-- `scripts/check-core-parity.mjs`: сверяет установленное ядро (`DSH_HOME`/`--core`) с `dshReleases`; без ядра пропускает проверку, с расхождением падает. Подключён в `npm run check` как `core:parity`.
+- `scripts/check-core-parity.mjs`: сверяет установленное ядро (`DSH_HOME`/`--core`) с `dshReleases`; без ядра пропускает проверку, с расхождением падает. Подключён в 
+pm run check` как `core:parity`.
 - `test/core-parity-342.test.js`: чтение версии из профиля, отказ для неизвестного ядра, отказ при статусе, отличном от `compatible`.
 
 ## [0.5.34] - 2026-11-27
 
 ### Fixed
-- **Preserve DSH `reasoningEfforts` (#340 / github#2)**: `normalizeModel`, `reconcileModels`, and `history.js:cloneModel` now preserve per-model `reasoningEfforts` maps (including `off: null` and custom wire values) and explicit `false` values via `structuredClone`. Local `reasoningEfforts` declarations take precedence over conflicting discovery metadata without unioning levels, and survive both `settings.replace` syncs and history rollbacks.
+- **Preserve DSH `reasoningEfforts` (#340 / github#2)**: 
+ormalizeModel`, `reconcileModels`, and `history.js:cloneModel` now preserve per-model `reasoningEfforts` maps (including `off: null` and custom wire values) and explicit `false` values via `structuredClone`. Local `reasoningEfforts` declarations take precedence over conflicting discovery metadata without unioning levels, and survive both `settings.replace` syncs and history rollbacks.
 
 ## [0.5.33] - 2026-11-21
 
@@ -61,10 +81,14 @@
 - **Scheduler Logging (#325)**: Scheduled-run warnings go through `ctx.logger`, not the process console.
 
 ### Changed
-- **Real Declarations Gate (#283)**: `npm run typecheck` is replaced by `npm run dts-check`: runtime exports must be declared, declarations must not be stale, and package types/exports must resolve. The unused `tsdown.config.ts` is removed.
-- **Reproducible Client Bundle (#309)**: The builder keeps `//` inside strings, normalizes output to LF and supports `--check`; `npm run check` fails on a stale bundle.
+- **Real Declarations Gate (#283)**: 
+pm run typecheck` is replaced by 
+pm run dts-check`: runtime exports must be declared, declarations must not be stale, and package types/exports must resolve. The unused `tsdown.config.ts` is removed.
+- **Reproducible Client Bundle (#309)**: The builder keeps `//` inside strings, normalizes output to LF and supports `--check`; 
+pm run check` fails on a stale bundle.
 - **AST Dead-Export Gate (#308)**: `scripts/check-dead-exports.mjs` parses `lib/` with acorn; comments and strings no longer count as references. The stricter gate removed the unused `trusted` export.
-- **Documentation (#307, #312, #326)**: README no longer advertises unimplemented balance monitoring; `index.md`/`DESIGN.md` follow the package version via `npm run docs-check`; the update-cache TTL matches the code.
+- **Documentation (#307, #312, #326)**: README no longer advertises unimplemented balance monitoring; `index.md`/`DESIGN.md` follow the package version via 
+pm run docs-check`; the update-cache TTL matches the code.
 - **Anonymized Fixtures (#324)**: Tests use RFC 5737 ranges instead of real LAN addresses.
 - **DSH Compatibility (#332)**: Declared compatibility now covers DSH `0.2.2-rc.5` and the `<0.3.0-0` line.
 - **Dependencies (#327)**: Removed the unused `semver` dev dependency.
@@ -74,7 +98,8 @@
 ### Changed
 - **Tracked Documentation & Deploy (#300)**: Returned `AGENTS.md`, `index.md`, and `deploy.sh` to Git tracking while guarding archive distributions with `.gitattributes` (`export-ignore`). Updated status to active production plugin.
 - **Dead Export & Catch Cleanup (#301)**: Removed dead `isLoopbackAddress` from `lib/http.js` and unused `sendEnvelope` from `lib/routes/envelope.js`. Eliminated empty `.catch(() => {})` in the client.
-- **Automated Dead-Export Check (#301)**: Added `scripts/check-dead-exports.mjs` to `npm run check` to mechanically block unused exports from entering production code.
+- **Automated Dead-Export Check (#301)**: Added `scripts/check-dead-exports.mjs` to 
+pm run check` to mechanically block unused exports from entering production code.
 
 ## [0.5.28] - 2026-11-05
 
@@ -94,13 +119,16 @@
 ## [0.5.26] - 2026-11-01
 
 ### Changed
-- **Client Localization Module & `ctx.locale` Translator (`#284`)**: Extracted `lib/client/locales.js` (`en`, `zh`, `LOCALE_DICTIONARIES`, `CAPABILITY_LABELS`, `normalizeLocaleCode`, `resolveLocaleDictionary`, `createTranslator`, `registerClientLocales`) with 100% key parity and native resolution of external locales (`ru`) via `ctx.locale.bind('dsh-model-sync')`.
-- **Modular Client Architecture (`#279`)**: Decomposed the monolithic `lib/client.js` into modular client units (`lib/client/locales.js`, `lib/client/styles.js`, `lib/client/helpers.js`, `lib/client/api.js`) and `src/client/index.js` built deterministically via `scripts/build-client.mjs` (`npm run build`).
+- **Client Localization Module & `ctx.locale` Translator (`#284`)**: Extracted `lib/client/locales.js` (`en`, `zh`, `LOCALE_DICTIONARIES`, `CAPABILITY_LABELS`, 
+ormalizeLocaleCode`, `resolveLocaleDictionary`, `createTranslator`, `registerClientLocales`) with 100% key parity and native resolution of external locales (`ru`) via `ctx.locale.bind('dsh-model-sync')`.
+- **Modular Client Architecture (`#279`)**: Decomposed the monolithic `lib/client.js` into modular client units (`lib/client/locales.js`, `lib/client/styles.js`, `lib/client/helpers.js`, `lib/client/api.js`) and `src/client/index.js` built deterministically via `scripts/build-client.mjs` (
+pm run build`).
 
 ## [0.5.25] - 2026-10-31
 
 ### Changed
-- **Runtime State Store (`#278`)**: Extracted `lib/state-store.js` (`createRuntimeStateStore`, `splitConfigAndRuntimePatch`, `RUNTIME_STATE_KEYS`) so operational runtime telemetry (`notifications`, `history`, `modelLifecycle`, `lifecycleRevision`, `modelCatalogs`) is persisted to `stateStore` without invoking `settings.update('dsh-model-sync', ...)` during background synchronization runs.
+- **Runtime State Store (`#278`)**: Extracted `lib/state-store.js` (`createRuntimeStateStore`, `splitConfigAndRuntimePatch`, `RUNTIME_STATE_KEYS`) so operational runtime telemetry (
+otifications`, `history`, `modelLifecycle`, `lifecycleRevision`, `modelCatalogs`) is persisted to `stateStore` without invoking `settings.update('dsh-model-sync', ...)` during background synchronization runs.
 - **TypeScript Declarations & Dual-Target `tsdown` Config (`#283`)**: Added `lib/index.d.ts` (including Cordis `Context` service augmentation for `modelSync` and `modelSyncRunner`), `lib/client.d.ts`, `tsconfig.json`, and dual-target `tsdown.config.ts` (Node ESM + Browser CJS), and updated `package.json` `types` and `exports`.
 
 ## 0.5.24 — 2026-10-31
@@ -151,7 +179,8 @@
 ### Build & CI Hardening (#273)
 - **Explicit devDependencies**:
   - Added aligned devDependencies (`@deepseek-ai/*@0.2.1-rc.2`, `yaml@^2.7.0`, `semver@^7.7.1`, `@deepseek-ai/schemastery@^3.18.4`).
-  - Ensures clean clone `npm install` completes reliably without `ERESOLVE`.
+  - Ensures clean clone 
+pm install` completes reliably without `ERESOLVE`.
 
 ### UI Theme Conformance & Architecture Modularization (#274)
 - **CSS Theme Conformance**:
@@ -281,7 +310,8 @@
 
 ### Fixed
 - **Volatile Schema Fields for DSH Settings (#186, PR #250)**:
-  - Added `.volatile()` declaration to `notifications`, `modelLifecycle`, `history`, `providers`, `aliases`, `adapterRegistry`, `modelPolicies`, and `modelCatalogs` in `Config` schema, allowing DSH 0.2.0-rc.2 `SettingsForms` to persist all plugin configuration sections without rejection.
+  - Added `.volatile()` declaration to 
+otifications`, `modelLifecycle`, `history`, `providers`, `aliases`, `adapterRegistry`, `modelPolicies`, and `modelCatalogs` in `Config` schema, allowing DSH 0.2.0-rc.2 `SettingsForms` to persist all plugin configuration sections without rejection.
 - **Persistence Error Propagation (#227, PR #250)**:
   - `saveConfig` now checks `settings` service availability and rethrows underlying write errors instead of catching them silently, preventing unsaved state from masquerading as saved in `liveConfig`.
 - **Temporal Dead Zone on Startup Config (#228, PR #250)**:
@@ -295,7 +325,8 @@
 - **Full Model Contract Preservation on Rollback (#232, PR #250)**:
   - `cloneModel` in history now preserves `input`, `compat`, `tags`, `aliases`, and `lifecycle` metadata, preventing rollback snapshots from dropping multimodal and developer role settings.
 - **Reference Pricing Source Preservation (#235, PR #250)**:
-  - `normalizePricing` now preserves `source: row.pricing.source` across repeated model normalizations.
+  - 
+ormalizePricing` now preserves `source: row.pricing.source` across repeated model normalizations.
 
 ## 0.5.8 — 2026-10-06
 
