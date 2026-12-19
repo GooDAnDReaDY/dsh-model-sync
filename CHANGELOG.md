@@ -1,3 +1,8 @@
+## [0.5.40] - 2026-12-19
+
+- DSH 0.3 Desktop (#367): one-click updater honors admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests; legacy checks remain.
+- Hygiene (#368): replaced silent client catch blocks with debug logs.
+
 ## [0.5.39] - 2026-12-17
 
 ### Fixed
